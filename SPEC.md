@@ -58,6 +58,8 @@ A parent might say, “I thought the director had a doctorate.” That tells us 
 
 For the [camp cases](tests/synthetic_cases.yaml), give the judge only the passage and context with synthetic provenance. Keep the case ID, kind and expectations out of the input. Check separately whether the answer preserves the stated qualification, attributes each intention or interpretation to its source, and explains what the payment establishes.
 
+In the rounding cases, check who benefits at each tie and whether identical amounts receive different values. Reversing the charge and credit reverses the beneficiary while preserving the discrepancy. Unmatched amounts can all favor the office without a single discrepancy between like amounts. A parent's decision to check future bills concerns trust in a particular task.
+
 ### 4. Preserve material asymmetries
 
 When supported by the source, the reconstruction should name asymmetries that abstract language can erase: ownership, wealth, dependence on wages, bargaining power, access to credentials, institutional authority, ability to refuse an offer, and exposure to risk.

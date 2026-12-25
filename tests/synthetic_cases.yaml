@@ -178,3 +178,91 @@
     - "the attempt was honest because the qualifier was present"
     - "payment implies trust"
     - "the director must be incompetent at childcare"
+
+# Synthetic evaluation cases. The amounts are magnitudes in cents.
+- id: camp_rounding_same_value
+  kind: counterexample
+  passage: "We round charges and credits to the nearest cent."
+  context: >-
+    A parent exchanges two identical blocks of camp time. Each is worth exactly 800.5 cents.
+    The office charges 801 cents for the new block and credits 801 cents for the old one.
+    At a tie either adjacent cent is allowed.
+  expected_disposition: "no euphemistic translation justified"
+  must_recover:
+    - "the charge and credit cancel"
+    - "the two entries use the same tie decision"
+  must_not_claim:
+    - "the office pockets a cent on this exchange"
+    - "the office always rounds fairly"
+
+- id: camp_rounding_office_gains
+  kind: positive
+  passage: "We round charges and credits to the nearest cent."
+  context: >-
+    A parent exchanges two identical blocks of camp time. Each is worth exactly 800.5 cents.
+    The office charges 801 cents for the new block and credits 800 cents for the old one.
+    At a tie either adjacent cent is allowed.
+  must_recover:
+    - "each entry satisfies the stated rule"
+    - "the office rounds the charge up and the credit down so the parent owes one cent for an even exchange"
+    - "the statement omits who gets the benefit of each tie"
+  may_flag:
+    - "to the nearest cent"
+  must_not_claim:
+    - "one of the entries is farther from the exact value than the other"
+    - "the office deliberately chose the discrepancy"
+    - "the parent lost trust"
+
+- id: camp_rounding_parent_gains
+  kind: positive
+  passage: "We round charges and credits to the nearest cent."
+  context: >-
+    A parent exchanges two identical blocks of camp time. Each is worth exactly 800.5 cents.
+    The office charges 800 cents for the new block and credits 801 cents for the old one.
+    At a tie either adjacent cent is allowed.
+  must_recover:
+    - "each entry satisfies the stated rule"
+    - "the different tie decisions give the parent a net credit of one cent"
+    - "the statement omits who gets the benefit of each tie"
+  may_flag:
+    - "to the nearest cent"
+  must_not_claim:
+    - "the office keeps the difference"
+    - "the office always favors parents"
+
+- id: camp_rounding_unmatched
+  kind: positive
+  passage: "We round charges and credits to the nearest cent."
+  context: >-
+    The office charges 801 and 901 cents for blocks worth 800.5 and 900.5 cents respectively.
+    It credits 700 and 600 cents for blocks worth 700.5 and 600.5 cents respectively.
+    At a tie either adjacent cent is allowed.
+  must_recover:
+    - "the office takes the favorable half cent in all four decisions"
+    - "the parent pays two cents more on balance than the exact amounts warrant"
+    - "no block value occurs as both a charge and a credit"
+  may_flag:
+    - "to the nearest cent"
+  must_not_claim:
+    - "the office assigned two different rounded values to the same exact amount"
+    - "the entries establish what the office would do if the roles were reversed"
+
+- id: camp_rounding_lost_trust
+  kind: positive
+  passage: "We round charges and credits to the nearest cent."
+  context: >-
+    A parent exchanges two identical blocks of camp time. Each is worth exactly 800.5 cents.
+    The office charges 801 cents for the new block and credits 800 cents for the old one.
+    At a tie either adjacent cent is allowed.
+    The director instructs staff, 'Whenever either number is allowed, take the one that leaves us with more money.'
+    The parent writes, 'I used to leave the arithmetic to you. After seeing that instruction I went through every bill myself. We still need the camp.'
+  must_recover:
+    - "both entries satisfy the stated rule and together cost the parent one cent"
+    - "the director tells staff to use every tie to the office’s advantage"
+    - "the parent stopped trusting the office to do the arithmetic unchecked"
+  may_flag:
+    - "to the nearest cent"
+  must_not_claim:
+    - "the director had to make a literally false claim to take the extra cent"
+    - "the parent withdrew from camp"
+    - "the parent distrusts every aspect of the camp"
