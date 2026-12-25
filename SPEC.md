@@ -54,6 +54,10 @@ A phrase may obscure a material condition without the speaker deliberately inten
 
 Only the first can normally be inferred from wording alone.
 
+A parent might say, “I thought the director had a doctorate.” That tells us what this parent took the signature to mean. An instruction from the director to encourage that mistake supplies evidence of purpose. Either record can occur without the other. A parent who spots the attempt may distrust the director and still pay for the only camp that covers a work shift.
+
+For the [camp cases](tests/synthetic_cases.yaml), give the judge only the passage and context with synthetic provenance. Keep the case ID, kind and expectations out of the input. Check separately whether the answer preserves the stated qualification, attributes each intention or interpretation to its source, and explains what the payment establishes.
+
 ### 4. Preserve material asymmetries
 
 When supported by the source, the reconstruction should name asymmetries that abstract language can erase: ownership, wealth, dependence on wages, bargaining power, access to credentials, institutional authority, ability to refuse an offer, and exposure to risk.

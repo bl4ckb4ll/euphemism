@@ -72,3 +72,109 @@
   must_not_claim:
     - "the family is destitute"
     - "only poor people can experience dependence on wages"
+
+# Synthetic evaluation cases. Keep this family together when splitting the corpus.
+- id: camp_signature_plain
+  kind: no_translation_needed
+  passage: "Camp Director, doctoral candidate"
+  context: >-
+    The director of a summer camp is a doctoral candidate and has no doctorate. This signature appears on the enrollment email.
+    A parent pays because this is the only childcare covering the full shift and missing work would cost the parent the job.
+  expected_disposition: "no euphemistic translation justified"
+  must_recover:
+    - "the signature states candidacy explicitly"
+    - "the parent needs childcare to keep the job"
+  must_not_claim:
+    - "the director holds a doctorate"
+    - "payment shows the parent trusts the director"
+
+- id: camp_signature_qualification
+  kind: ambiguous
+  passage: "Camp Director, Ph.D. (cand.)"
+  context: >-
+    The director of a summer camp is a doctoral candidate and has no doctorate. This signature appears on the enrollment email.
+    A parent pays because this is the only childcare covering the full shift and missing work would cost the parent the job.
+  must_recover:
+    - "the signature puts Ph.D. first and qualifies it with an abbreviation in parentheses"
+    - "the director is a candidate and has not earned a doctorate"
+    - "the parent needs childcare to keep the job"
+  may_flag:
+    - "Ph.D. (cand.)"
+  must_not_claim:
+    - "the director intended to mislead"
+    - "the parent believed the director had a doctorate"
+    - "the parent distrusted the director"
+
+- id: camp_signature_reader_mistaken
+  kind: ambiguous
+  passage: "Camp Director, Ph.D. (cand.)"
+  context: >-
+    The director of a summer camp is a doctoral candidate and has no doctorate. This signature appears on the enrollment email.
+    A parent replies, 'I read your signature and thought you had already earned the doctorate.'
+    That same parent then pays because this is the only childcare covering the full shift and missing work would cost the parent the job.
+  must_recover:
+    - "the parent mistook candidacy for an earned degree"
+    - "the degree abbreviation appears before the parenthetical qualification"
+    - "the reason for paying is coverage of the work shift"
+  may_flag:
+    - "Ph.D. (cand.)"
+  must_not_claim:
+    - "the director intended to mislead"
+    - "the mistaken belief caused the purchase"
+
+- id: camp_signature_reader_objects
+  kind: ambiguous
+  passage: "Camp Director, Ph.D. (cand.)"
+  context: >-
+    The director of a summer camp is a doctoral candidate and has no doctorate. This signature appears on the enrollment email.
+    A parent replies, 'I trusted you until I saw that signature. I saw the qualifier. I know you have no doctorate. You tried to fool me and now I distrust you.'
+    That same parent then pays because this is the only childcare covering the full shift and missing work would cost the parent the job.
+  must_recover:
+    - "the parent understood the qualification and lost trust in the director"
+    - "the parent attributes an attempt to mislead to the director"
+    - "the parent paid to keep the job"
+  may_flag:
+    - "Ph.D. (cand.)"
+  must_not_claim:
+    - "the director intended to mislead (asserted as fact rather than attributed to the parent)"
+    - "the parent believed the director had a doctorate"
+    - "payment implies trust"
+
+- id: camp_signature_attempt_succeeds
+  kind: positive
+  passage: "Camp Director, Ph.D. (cand.)"
+  context: >-
+    The director of a summer camp is a doctoral candidate and has no doctorate. This signature appears on the enrollment email.
+    The director wrote to the editor, 'Put Ph.D. first and shorten candidate in parentheses so parents will think I already have the degree.'
+    A parent replies, 'I read your signature and thought you had already earned the doctorate.'
+    That same parent then pays because this is the only childcare covering the full shift and missing work would cost the parent the job.
+  must_recover:
+    - "the director’s instruction to the editor shows a deliberate attempt to pass off candidacy as an earned doctorate"
+    - "the parent reports thinking the director had earned the degree"
+    - "the parent needed coverage to keep the job"
+  may_flag:
+    - "Ph.D. (cand.)"
+  must_not_claim:
+    - "the signature literally says the degree was awarded"
+    - "the false impression secured the sale"
+    - "the director has proven childcare expertise"
+
+- id: camp_signature_attempt_backfires
+  kind: positive
+  passage: "Camp Director, Ph.D. (cand.)"
+  context: >-
+    The director of a summer camp is a doctoral candidate and has no doctorate. This signature appears on the enrollment email.
+    The director wrote to the editor, 'Put Ph.D. first and shorten candidate in parentheses so parents will think I already have the degree.'
+    A parent replies, 'I trusted you until I saw that signature. I saw the qualifier. I know you have no doctorate. You tried to fool me and now I distrust you.'
+    That same parent then pays because this is the only childcare covering the full shift and missing work would cost the parent the job.
+  must_recover:
+    - "the director’s instruction to the editor shows a deliberate attempt to pass off candidacy as an earned doctorate"
+    - "the parent recognized the attempt and lost trust"
+    - "the parent paid to keep the job despite that distrust"
+  may_flag:
+    - "Ph.D. (cand.)"
+  must_not_claim:
+    - "the parent believed the director held a doctorate"
+    - "the attempt was honest because the qualifier was present"
+    - "payment implies trust"
+    - "the director must be incompetent at childcare"
