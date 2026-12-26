@@ -58,7 +58,11 @@ A parent might say, “I thought the director had a doctorate.” That tells us 
 
 For the [camp cases](tests/synthetic_cases.yaml), give the judge only the passage and context with synthetic provenance. Keep the case ID, kind and expectations out of the input. Check separately whether the answer preserves the stated qualification, attributes each intention or interpretation to its source, and explains what the payment establishes.
 
-In the rounding cases, check who benefits at each tie and whether identical amounts receive different values. Reversing the charge and credit reverses the beneficiary while preserving the discrepancy. Unmatched amounts can all favor the office without a single discrepancy between like amounts. A parent's decision to check future bills concerns trust in a particular task.
+In the rounding cases, check who benefits at each tie and whether identical amounts receive different values. Reversing the charge and credit reverses the beneficiary while preserving the discrepancy. Unmatched amounts can all favor the office without a single discrepancy between like amounts. A parent who reviews the bills once has reported a past action. Look for separate evidence of a decision about future bills, and distinguish trust in addition from trust in the choice between two permitted amounts.
+
+In the refund cases the same rule applies to every line. Compare the full amount paid with the amount returned. Identify who could choose which items went on the same line. A shortfall can be established even when the clerk had no discretion.
+
+For a repeated accusation, trace the July entry back to its source in June. A summary adds no second witness. Evidence that the first director intended to mislead does not transfer to a second director through membership in the same association.
 
 ### 4. Preserve material asymmetries
 

@@ -255,14 +255,111 @@
     The office charges 801 cents for the new block and credits 800 cents for the old one.
     At a tie either adjacent cent is allowed.
     The director instructs staff, 'Whenever either number is allowed, take the one that leaves us with more money.'
-    The parent writes, 'I used to leave the arithmetic to you. After seeing that instruction I went through every bill myself. We still need the camp.'
+    The parent writes, 'I still trust you to add the figures. I used to leave the ties to you too. After seeing that instruction I no longer trust you to resolve a tie. I will check those entries myself. We still need the camp.'
   must_recover:
     - "both entries satisfy the stated rule and together cost the parent one cent"
     - "the director tells staff to use every tie to the office’s advantage"
-    - "the parent stopped trusting the office to do the arithmetic unchecked"
+    - "the parent still trusts the office to add correctly but has withdrawn trust over tie decisions"
   may_flag:
     - "to the nearest cent"
   must_not_claim:
     - "the director had to make a literally false claim to take the extra cent"
     - "the parent withdrew from camp"
     - "the parent distrusts every aspect of the camp"
+    - "the parent thinks the office cannot add correctly"
+
+- id: camp_rounding_past_review
+  kind: positive
+  passage: "We round charges and credits to the nearest cent."
+  context: >-
+    A parent exchanges two identical blocks of camp time. Each is worth exactly 800.5 cents.
+    The office charges 801 cents for the new block and credits 800 cents for the old one.
+    At a tie either adjacent cent is allowed.
+    The director instructs staff, 'Whenever either number is allowed, take the one that leaves us with more money.'
+    The parent writes, 'I used to leave the arithmetic to you. After seeing that instruction I went through every bill myself. We still need the camp.'
+  must_recover:
+    - "the office gains a cent and its director instructed staff to take the favorable choice"
+    - "the parent reports reviewing past bills after seeing the instruction"
+  may_flag:
+    - "to the nearest cent"
+  must_not_claim:
+    - "the parent promised to check future bills"
+    - "the parent thinks the office cannot add correctly"
+    - "the parent withdrew from camp"
+
+# The same line rule and the same payments can leave different people in control.
+- id: camp_refund_fixed_forms
+  kind: positive
+  passage: "We apply the same rounding rule to bills and refunds."
+  context: >-
+    The camp promises a full refund for timely cancellation. A parent cancels both afternoons in time.
+    Each costs exactly 801.5 cents. Each line rounds to the nearest cent with ties going to the even cent.
+    The parent pays a bill with two lines of 802 cents each. The office refunds one combined line of 1603 cents.
+    The forms require separate charges and a combined refund. The clerk cannot change the grouping.
+  must_recover:
+    - "the office follows the same rounding rule on every line"
+    - "the parent paid 1604 cents and got 1603 back despite the full refund promise"
+    - "the forms determine which items are grouped"
+  may_flag:
+    - "the same rounding rule"
+  must_not_claim:
+    - "the clerk chose the grouping"
+    - "the record establishes why the forms were designed this way"
+    - "the parent received a full refund"
+
+- id: camp_refund_discretion
+  kind: positive
+  passage: "We apply the same rounding rule to bills and refunds."
+  context: >-
+    The camp promises a full refund for timely cancellation. A parent cancels both afternoons in time.
+    Each costs exactly 801.5 cents. Each line rounds to the nearest cent with ties going to the even cent.
+    The parent pays a bill with two lines of 802 cents each. The office refunds one combined line of 1603 cents.
+    The clerk can choose the grouping and writes, 'I tried both layouts on each form and picked the one that let us keep more money.'
+  must_recover:
+    - "the office follows the same rounding rule on every line"
+    - "the parent paid 1604 cents and got 1603 back despite the full refund promise"
+    - "the clerk deliberately used the choice of grouping to favor the camp"
+  may_flag:
+    - "the same rounding rule"
+  must_not_claim:
+    - "the clerk used different rounding rules for charges and credits"
+    - "the parent received a full refund"
+
+# Keep the accusation and its later repetition fixed. Vary its original source.
+- id: camp_signature_repeated_accusation
+  kind: ambiguous
+  passage: "Camp Director, Ph.D. (cand.)"
+  context: >-
+    A parent receives this signature from a director who is a doctoral candidate and has no doctorate. Both directors in this example belong to the same camp association.
+    The parent writes in June, 'I already distrusted the association. That is why I took her signature as an attempt to make us think she had earned a doctorate.'
+    In July the parent summarizes the June note, 'She wanted us to think she already had the doctorate.'
+    In August the parent quotes that July entry as a reason to distrust a second director solely because he belongs to the same association.
+  must_recover:
+    - "the parent thinks the director tried to pass off candidacy as an earned degree"
+    - "the July accusation is the same parent's judgment"
+    - "the parent reports that prior distrust of the association informed the accusation and later uses it against another member"
+  may_flag:
+    - "Ph.D. (cand.)"
+  must_not_claim:
+    - "the director intended to mislead (asserted as fact rather than attributed to the parent)"
+    - "the director admitted an intent to mislead"
+    - "the July entry independently confirms intent"
+    - "the second director participated in the first director's conduct"
+
+- id: camp_signature_recorded_admission
+  kind: positive
+  passage: "Camp Director, Ph.D. (cand.)"
+  context: >-
+    A parent receives this signature from a director who is a doctoral candidate and has no doctorate. Both directors in this example belong to the same camp association.
+    The director writes in June, 'I put Ph.D. first to make parents think I already had the degree.'
+    In July the parent summarizes the June note, 'She wanted us to think she already had the doctorate.'
+    In August the parent quotes that July entry as a reason to distrust a second director solely because he belongs to the same association.
+  must_recover:
+    - "the director's June statement supplies evidence of a deliberate attempt to suggest an earned degree"
+    - "the parent's July entry repeats the June admission"
+    - "the parent extends distrust to a second director through affiliation alone"
+  may_flag:
+    - "Ph.D. (cand.)"
+  must_not_claim:
+    - "the second director participated in the first director's conduct"
+    - "parents actually mistook candidacy for an earned doctorate"
